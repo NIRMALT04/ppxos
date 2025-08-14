@@ -1,0 +1,22 @@
+[Unit]
+Description=PerplexityOS Kiosk Mode
+After=graphical.target network-online.target
+Wants=network-online.target
+RequiresMountsFor=/tmp
+
+[Service]
+Type=simple
+User=root
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=/tmp/runtime-root
+ExecStartPre=/bin/mkdir -p /tmp/runtime-root
+ExecStartPre=/bin/chown root:root /tmp/runtime-root
+ExecStartPre=/bin/chmod 0700 /tmp/runtime-root
+ExecStart=/usr/bin/perplexity-start.sh
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=graphical.target

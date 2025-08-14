@@ -1,0 +1,103 @@
+# PerplexityOS BusyBox Configuration Fragment
+# Minimal utilities for fast boot
+
+# Disable unnecessary applets
+CONFIG_FEATURE_INSTALLER=n
+CONFIG_LOCALE_SUPPORT=n
+CONFIG_UNICODE_SUPPORT=n
+CONFIG_LONG_OPTS=n
+
+# Essential networking
+CONFIG_PING=y
+CONFIG_WGET=y
+CONFIG_DHCPCD=n
+
+# Minimal init
+CONFIG_INIT=y
+CONFIG_FEATURE_USE_INITTAB=n
+CONFIG_FEATURE_KILL_REMOVED=n
+
+# Essential file operations
+CONFIG_CP=y
+CONFIG_MV=y
+CONFIG_RM=y
+CONFIG_LS=y
+CONFIG_CAT=y
+CONFIG_ECHO=y
+CONFIG_MKDIR=y
+CONFIG_RMDIR=y
+
+# System monitoring (minimal)
+CONFIG_PS=y
+CONFIG_TOP=n
+CONFIG_UPTIME=n
+CONFIG_FREE=n
+
+# Disable shells we don't need
+CONFIG_HUSH=n
+CONFIG_MSH=n
+CONFIG_LASH=n
+
+# Keep ash (minimal shell)
+CONFIG_ASH=y
+CONFIG_ASH_JOB_CONTROL=n
+CONFIG_ASH_ALIAS=n
+CONFIG_ASH_GETOPTS=n
+CONFIG_ASH_BUILTIN_ECHO=y
+CONFIG_ASH_BUILTIN_PRINTF=n
+CONFIG_ASH_BUILTIN_TEST=y
+
+# Disable editors
+CONFIG_VI=n
+CONFIG_ED=n
+
+# Minimal text processing
+CONFIG_GREP=y
+CONFIG_SED=y
+CONFIG_AWK=n
+
+# Essential system utilities
+CONFIG_MOUNT=y
+CONFIG_UMOUNT=y
+CONFIG_SWAPON=n
+CONFIG_SWAPOFF=n
+CONFIG_LOSETUP=n
+
+# Network utilities (minimal)
+CONFIG_IFCONFIG=y
+CONFIG_ROUTE=y
+CONFIG_NETSTAT=n
+CONFIG_ARP=n
+
+# Disable archiving tools
+CONFIG_TAR=n
+CONFIG_GZIP=n
+CONFIG_GUNZIP=n
+CONFIG_BUNZIP2=n
+CONFIG_UNZIP=n
+
+# Disable development tools
+CONFIG_FIND=y
+CONFIG_XARGS=n
+CONFIG_WHICH=y
+CONFIG_WHOAMI=n
+CONFIG_ID=n
+CONFIG_GROUPS=n
+
+# Disable process management extras
+CONFIG_KILLALL=y
+CONFIG_PIDOF=y
+CONFIG_PKILL=n
+CONFIG_PGREP=n
+
+# Keep essential utilities
+CONFIG_SLEEP=y
+CONFIG_USLEEP=y
+CONFIG_NOHUP=n
+CONFIG_NICE=n
+
+# Logging
+CONFIG_LOGGER=y
+CONFIG_LOGREAD=n
+CONFIG_SYSLOGD=n
+CONFIG_KLOGD=n
